@@ -1,30 +1,23 @@
 # Thiết kế REST API - Hệ thống EduHub
 
-## 1. Bảng thiết kế Endpoint
+## 1. Bảng thiết kế Endpoint (`registrations`)
 
 | Chức năng | Method | URI | Mã thành công | Các mã lỗi có thể gặp |
 | :--- | :--- | :--- | :--- | :--- |
-| Kiểm tra trạng thái API | `GET` | `/` | `200 OK` | - |
-| Danh sách khóa học (hỗ trợ tìm kiếm `?q=`) | `GET` | `/api/courses` | `200 OK` | - |
-| Chi tiết một khóa học | `GET` | `/api/courses/{id}` | `200 OK` | `404 Not Found` |
-| Tạo khóa học mới | `POST` | `/api/courses` | `201 Created` | `400 Bad Request` |
-| Danh sách thành viên | `GET` | `/api/members` | `200 OK` | - |
-| Tạo thành viên mới | `POST` | `/api/members` | `201 Created` | `400 Bad Request`, `409 Conflict` |
-| Danh sách phiếu đăng ký | `GET` | `/api/registrations` | `200 OK` | - |
-| Tạo đăng ký khóa học mới | `POST` | `/api/registrations` | `201 Created` | `400 Bad Request`, `404 Not Found`, `409 Conflict` |
-| Cập nhật trạng thái đăng ký | `PATCH` | `/api/registrations/{id}/status` | `200 OK` | `400 Bad Request`, `404 Not Found` |
+| Xem danh sách đăng ký của một khóa học | `GET` | `/api/v1/courses/{courseId}/registrations` | `200 OK` | `404 Not Found` |
+| Tạo đăng ký mới | `POST` | `/api/v1/courses/{courseId}/registrations` | `201 Created` | `400 Bad Request`, `404 Not Found`, `409 Conflict` |
+| Xác nhận đăng ký | `PATCH` | `/api/v1/registrations/{id}` | `200 OK` | `400 Bad Request`, `404 Not Found`, `409 Conflict` |
+| Hủy đăng ký | `DELETE` | `/api/v1/registrations/{id}` | `204 No Content` | `404 Not Found` |
 
 ## 2. JSON Request & Response mẫu (Tạo đăng ký)
 
 ### Request
-`POST /api/registrations`  
+`POST /api/v1/courses/2/registrations`  
 `Content-Type: application/json`
 
 ```json
 {
-  "memberId": 4,
-  "courseId": 2,
-  "status": "confirmed"
+  "memberId": 3
 }
 ```
 
@@ -32,15 +25,20 @@
 ```json
 {
   "id": 7,
-  "memberId": 4,
+  "memberId": 3,
   "courseId": 2,
-  "status": "confirmed"
+  "status": "pending"
 }
 ```
 
-### Response lỗi khi trùng đăng ký (`409 Conflict`)
+### Response lỗi trùng đăng ký (`409 Conflict` - Problem Details RFC 9457)
+`Content-Type: application/problem+json`
+
 ```json
 {
-  "error": "Học viên này đã đăng ký khóa học này trước đó."
+  "type": "https://eduhub.example.com/probs/duplicate-registration",
+  "title": "Đăng ký bị trùng lặp",
+  "status": 409,
+  "detail": "Thành viên có mã 3 đã đăng ký khóa học có mã 2 trước đó."
 }
 ```
