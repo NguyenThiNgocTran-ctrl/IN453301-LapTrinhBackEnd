@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>d181ccd0-8d02-45d3-a9a5-da56f8a5f914</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.1" />
+    <PackageReference Include="Npgsql.DependencyInjection" Version="10.0.4" />
+    <!-- TODO(bt03-1.2): dotnet add package Microsoft.Extensions.Caching.StackExchangeRedis -->
+  </ItemGroup>
+
+</Project>
